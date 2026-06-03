@@ -1,0 +1,128 @@
+/* ============================================================
+   MATTER&CO — Defesa IA Partner — Design Tokens
+   Colors & Type
+   ============================================================
+
+   Brand summary:
+   - Roxo #6E4FB3 (dominant) — the brand color. Carries headings,
+     highlight blocks, the big editorial numbers. Used generously
+     but never as a "highlighter".
+   - Amarelo #F4B400 (standout) — the single accent. One per slide:
+     the eyebrow lead-rule, one highlighted word, one key element.
+     Never two accents competing.
+   - Neutral gray scale (warm-neutral, extracted from the brand's
+     #454545 / #3A3A3A text spec) — primary text and surfaces.
+   - Ink #0B0B0B — the brand black, for the dark "sandwich" slides.
+   - Paper #F6F5F8 — the off-white surface. Avoid pure white except
+     for elevated cards.
+
+   Type: Söhne (Klim Type Foundry) for display/body — the geometric
+   humanist sans that matches the matter wordmark. JetBrains Mono for
+   eyebrows, meta labels and tags (the "engineered" voice).
+   ============================================================ */
+
+/* ----- Söhne @font-face (loaded locally from fonts/) ----- */
+@font-face { font-family:"Söhne"; font-style:normal; font-weight:200; src:url("fonts/Sohne-Extraleicht.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Söhne"; font-style:normal; font-weight:300; src:url("fonts/Sohne-Leicht.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Söhne"; font-style:italic;  font-weight:300; src:url("fonts/Sohne-LeichtKursiv.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Söhne"; font-style:normal; font-weight:400; src:url("fonts/Sohne-Buch.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Söhne"; font-style:italic;  font-weight:400; src:url("fonts/Sohne-BuchKursiv.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Söhne"; font-style:normal; font-weight:500; src:url("fonts/Sohne-Kraftig.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Söhne"; font-style:normal; font-weight:600; src:url("fonts/Sohne-Halbfett.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Söhne"; font-style:normal; font-weight:700; src:url("fonts/Sohne-Dreiviertelfett.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Söhne"; font-style:normal; font-weight:800; src:url("fonts/Sohne-Fett.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Söhne"; font-style:normal; font-weight:900; src:url("fonts/Sohne-Extrafett.otf") format("opentype"); font-display:swap; }
+
+:root {
+  /* =====================================================
+     COLORS — Brand
+     ===================================================== */
+  --roxo:            #6E4FB3;   /* ⭐ dominant brand purple */
+  --roxo-escuro:     #503B82;   /* deep purple — text-on-light, blocks */
+  --roxo-mark:       #7C5CBF;   /* brand-mark dot / lighter accents */
+  --roxo-200:        #C9BBE6;   /* soft purple on dark */
+  --roxo-soft:       #EDE7F7;   /* tint for fills on light */
+  --roxo-wash:       #F6F2FC;   /* faintest tint */
+
+  --amarelo:         #F4B400;   /* the single standout accent */
+  --amarelo-escuro:  #D89E00;
+  --amarelo-wash:    #FBF1D6;
+
+  /* =====================================================
+     COLORS — Neutrals (warm-neutral gray scale)
+     ===================================================== */
+  --gray-950:        #0B0B0B;   /* brand black, dark-slide bg */
+  --gray-900:        #18171A;
+  --gray-800:        #26242A;
+  --gray-700:        #3A3A3A;   /* ⭐ body text */
+  --gray-600:        #454545;   /* ⭐ titles / primary text */
+  --gray-500:        #5E5C63;
+  --gray-400:        #86848D;
+  --gray-300:        #ADABB3;
+  --gray-200:        #D3D2D8;
+  --gray-100:        #E5E6EA;   /* ⭐ borders */
+  --gray-50:         #EFEFF2;
+
+  /* Surfaces */
+  --paper:           #F6F5F8;   /* off-white body bg */
+  --paper-elev:      #FFFFFF;   /* elevated card */
+  --ink:             #0B0B0B;
+  --white:           #FFFFFF;
+
+  /* Foreground / Background roles */
+  --fg-1:            var(--gray-600);
+  --fg-2:            var(--gray-500);
+  --fg-3:            var(--gray-400);
+  --fg-invert:       var(--paper);
+  --fg-accent:       var(--amarelo);
+  --fg-brand:        var(--roxo);
+
+  --bg-1:            var(--paper);
+  --bg-2:            var(--paper-elev);
+  --bg-dark:         var(--ink);
+  --bg-brand:        var(--roxo);
+  --bg-accent:       var(--amarelo);
+
+  --border-1:        var(--gray-100);
+  --border-2:        var(--gray-200);
+  --border-strong:   var(--gray-600);
+  --border-dark:     rgba(255,255,255,0.10);
+
+  /* =====================================================
+     TYPOGRAPHY
+     ===================================================== */
+  --font-sans:       "Söhne", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display:    "Söhne", "Inter", system-ui, sans-serif;
+  --font-mono:       "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --w-thin:200; --w-light:300; --w-regular:400; --w-medium:500;
+  --w-semibold:600; --w-bold:700; --w-black:800; --w-ultra:900;
+
+  /* Scale (modular, based 16px) */
+  --fs-xs:12px; --fs-sm:14px; --fs-base:16px; --fs-md:18px; --fs-lg:22px;
+  --fs-xl:28px; --fs-2xl:36px; --fs-3xl:48px; --fs-4xl:64px; --fs-5xl:88px;
+  --fs-display:120px;
+
+  --lh-tight:1.05; --lh-snug:1.20; --lh-normal:1.45; --lh-loose:1.65;
+  --ls-tight:-0.02em; --ls-snug:-0.01em; --ls-normal:0; --ls-wide:0.08em; --ls-x-wide:0.18em;
+
+  /* Radii */
+  --r-xs:4px; --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:24px; --r-2xl:32px; --r-pill:999px;
+
+  /* Shadows — soft & tight. The yellow glow is reserved for the standout. */
+  --shadow-1: 0 1px 2px rgba(11,11,11,0.04), 0 1px 1px rgba(11,11,11,0.03);
+  --shadow-2: 0 2px 6px rgba(11,11,11,0.06), 0 1px 2px rgba(11,11,11,0.04);
+  --shadow-3: 0 8px 24px rgba(11,11,11,0.08), 0 2px 4px rgba(11,11,11,0.04);
+  --shadow-4: 0 20px 48px rgba(11,11,11,0.12), 0 4px 12px rgba(11,11,11,0.06);
+  --shadow-card: 0 24px 60px -34px rgba(80,59,130,0.40);
+  --shadow-glow: 0 0 48px rgba(244,180,0,0.42), 0 0 96px rgba(244,180,0,0.20);
+
+  /* Spacing (4px grid) */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
+  --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-16:64px; --sp-20:80px; --sp-24:96px; --sp-32:128px;
+
+  /* Motion */
+  --ease-out:cubic-bezier(0.22,1,0.36,1);
+  --ease-in-out:cubic-bezier(0.65,0,0.35,1);
+  --dur-fast:140ms; --dur-base:220ms; --dur-slow:380ms;
+}
